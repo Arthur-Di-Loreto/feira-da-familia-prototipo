@@ -8,7 +8,7 @@ export function CartaoFeirante({ f }: { f: Feirante }) {
   const foto = fotoDe(f);
   const emBreve = precisaCadastro(f);
   return (
-    <article className="cartao-feirante" style={{ ["--cor-cat" as string]: corCategoria(f.categoria) }}>
+    <article className={`cartao-feirante${emBreve ? " cartao-em-breve" : ""}`} style={{ ["--cor-cat" as string]: corCategoria(f.categoria) }}>
       <div className="cartao-foto">
         {foto ? (
           <Image src={foto} alt={`Foto da ${f.nome}`} width={400} height={300} sizes="(max-width: 600px) calc(100vw - 52px), 340px" />
@@ -27,6 +27,7 @@ export function CartaoFeirante({ f }: { f: Feirante }) {
         {/* B02: "A definir" não aparece como se fosse nome. */}
         {f.responsavel ? <p className="cartao-responsavel">com {f.responsavel}</p> : null}
         <p className="cartao-descricao">{f.descricao}</p>
+        {emBreve && <p className="cartao-aviso">Estamos montando esta barraca. Passe lá na sexta!</p>}
         <div className="cartao-links">
           <Link className="cartao-link" href={`/feirantes?perfil=${f.slug}`} scroll={false} prefetch={false}>
             Ver barraca <Icone nome="arrow-right" />

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Medicao } from "@/components/Medicao";
+import { Revelar } from "@/components/Revelar";
 import { Rodape } from "@/components/Rodape";
 import { DESCRICAO_SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="conteudo-principal">{children}</main>
         <Rodape />
         <Medicao />
+        <Revelar />
       </body>
     </html>
   );

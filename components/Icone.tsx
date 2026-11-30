@@ -8,7 +8,7 @@ export function Icone({ nome, className = "" }: { nome: NomeIcone; className?: s
   const [largura, altura, caminho] = ICONES[nome];
   return (
     <svg
-      className={`icone ${className}`.trim()}
+      className={`icone${nome === "arrow-right" ? " icone-seta" : ""} ${className}`.trim()}
       viewBox={`0 0 ${largura} ${altura}`}
       width={`${(largura / altura).toFixed(3)}em`}
       height="1em"

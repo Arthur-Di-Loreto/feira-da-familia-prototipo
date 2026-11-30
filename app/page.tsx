@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Bandeirinhas } from "@/components/Bandeirinhas";
 import { CartaoFeirante } from "@/components/CartaoFeirante";
 import { Icone, type NomeIcone } from "@/components/Icone";
 import { LinkRastreado } from "@/components/LinkRastreado";
 import { MapaFeira } from "@/components/MapaFeira";
 import { MapaGoogle } from "@/components/MapaGoogle";
+import { SeloFeira } from "@/components/SeloFeira";
 import { feira, mapsBuscaUrl, mapsRotaUrl, whatsappParticipar } from "@/data/feira";
 import { categoriasComContagem, feirantes, fotoDe } from "@/lib/feirantes";
 import { DESCRICAO_SITE, SITE_URL } from "@/lib/site";
@@ -82,10 +84,20 @@ export default function Inicio() {
 
       {/* Banner */}
       <section className="hero" aria-labelledby="hero-titulo">
+        <Bandeirinhas className="hero-bandeirinhas" quantidade={22} />
         <div className="container hero-grid">
           <div className="hero-texto">
             <p className="olho">Feira da Família</p>
-            <h1 id="hero-titulo">Sexta é dia de Feira!</h1>
+            <h1 id="hero-titulo">
+              Sexta é dia de{" "}
+              <span className="pincel">
+                Feira!
+                <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 14 C 50 4, 120 4, 196 10" pathLength="1" />
+                </svg>
+              </span>
+            </h1>
+            <SeloFeira />
             <p className="hero-descricao">
               Comida boa, produtos locais e aquele encontro que já faz parte do nosso bairro.
             </p>
@@ -176,11 +188,11 @@ export default function Inicio() {
             </p>
             <dl className="historia-numeros">
               <div>
-                <dt>2008</dt>
+                <dt data-contar="2008" data-contar-de="1990">2008</dt>
                 <dd>feira registrada em 6 de dezembro</dd>
               </div>
               <div>
-                <dt>{feirantes.length}</dt>
+                <dt data-contar={feirantes.length}>{feirantes.length}</dt>
                 <dd>feirantes do bairro</dd>
               </div>
               <div>

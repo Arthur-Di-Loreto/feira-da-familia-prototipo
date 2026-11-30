@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { feira } from "@/data/feira";
 import { Icone } from "./Icone";
+import { Bandeirinhas } from "./Bandeirinhas";
+import { BalaoWhatsapp } from "./BalaoWhatsapp";
 import { LinkRastreado } from "./LinkRastreado";
 import { MarcaFeira } from "./Logo";
 
 export function Rodape() {
   return (
     <footer className="site-footer" id="contato">
-      <div className="onda-topo" aria-hidden="true" />
+      <Bandeirinhas className="rodape-bandeirinhas" quantidade={26} />
       <div className="container">
         <div className="footer-grid">
           <div className="footer-marca">
@@ -70,7 +72,9 @@ export function Rodape() {
         </div>
         <div className="footer-base">
           <p>Fortalecendo pessoas, famílias e o comércio local do Cristo Rei.</p>
-          <p>© 2026 Feira da Família</p>
+          <p>
+            <Link href="/melhorias">Veja o que melhoramos</Link> · © 2026 Feira da Família
+          </p>
         </div>
       </div>
       <a
@@ -82,6 +86,7 @@ export function Rodape() {
       >
         <Icone nome="whatsapp" />
       </a>
+      <BalaoWhatsapp />
     </footer>
   );
 }

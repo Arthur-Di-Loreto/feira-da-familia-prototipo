@@ -1568,17 +1568,19 @@ body:has(.carrinho) .whatsapp-flutuante {
   display: none;
 }
 
-/* ---------- Animações suaves (ease-in) ----------
-   Só CSS, sem JavaScript. O texto nunca depende de script para aparecer
-   (o problema do oficial que o B04 removeu): as entradas por rolagem usam
-   scroll-driven animations (animation-timeline: view()), e onde o navegador
-   não suporta, o conteúdo simplesmente aparece parado.
-   A foto do banner não anima a opacidade, para não atrasar o LCP.
+/* ---------- Animações ----------
+   O texto nunca depende de script para aparecer (o problema do oficial que o
+   B04 removeu): as entradas por rolagem só escondem o conteúdo depois que o
+   components/Revelar.tsx carrega (classe .revelar-pronto no <html>), e o que
+   já está na tela nesse momento fica visível.
+   Só transform e opacity são animados. A foto do banner não anima a
+   opacidade, para não atrasar o LCP.
    Tudo é desligado para quem pede "reduzir movimento" no sistema. */
 :root {
-  --ease: ease-in;
+  /* P4: ease-out suave (entradas começam rápidas e assentam devagar). */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-rapida: 0.2s;
-  --dur: 0.45s;
+  --dur: 0.65s;
 }
 
 @keyframes surgir {
@@ -1791,31 +1793,21 @@ body:has(.carrinho) .whatsapp-flutuante {
     animation: esmaecer 0.6s var(--ease) both;
   }
 
-  /* Entrada ao rolar (só onde o navegador suporta; sem JS) */
-  @supports (animation-timeline: view()) {
-    .categorias-grid > li,
-    .historia-fotos,
-    .motivos-grid > li,
-    .grade-feirantes > *,
-    .galeria > *,
-    .mapa-rolagem,
-    .info-lista li,
-    .mapa-google,
-    .participe-coluna > img,
-    .passos li,
-    .cardapio-item,
-    .footer-grid > * {
-      animation: revelar-rolagem linear both;
-      animation-timing-function: var(--ease);
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    .section h2 {
-      animation: aproximar linear both;
-      animation-timing-function: var(--ease);
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+  /* P4: entrada ao rolar, em todos os navegadores, com atraso em sequência
+     (80 ms entre cartões vizinhos). A lista de elementos fica no Revelar.tsx;
+     depois da entrada o atributo sai e os cartões voltam ao hover normal. */
+  .revelar-pronto [data-revelar] {
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .revelar-pronto [data-revelar]:not(.visivel) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .revelar-pronto h2[data-revelar]:not(.visivel) {
+    transform: translateY(16px) scale(0.97);
   }
 }
 
@@ -1883,5 +1875,606 @@ body:has(.carrinho) .whatsapp-flutuante {
 @media (max-width: 700px) {
   .footer-base {
     padding-bottom: 72px;
+  }
+}
+
+/* ======================================================================
+   Propostas visuais (P1–P8 e página /melhorias)
+   Regras: só transform e opacity em loop, nada que mude o tamanho do layout
+   (CLS = 0) e tudo parado com "reduzir movimento".
+   ====================================================================== */
+
+/* ---------- P1: varal de bandeirinhas ---------- */
+.bandeirinhas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+}
+.bandeirinhas-fio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bandeirinha {
+  position: absolute;
+  width: 18px;
+  height: 24px;
+  margin-left: -9px;
+  transform-origin: top center;
+}
+@media (min-width: 900px) {
+  .bandeirinha {
+    width: 24px;
+    height: 32px;
+    margin-left: -12px;
+  }
+}
+.hero-bandeirinhas {
+  top: calc(var(--header-altura) - 6px);
+  z-index: 0;
+}
+.hero .hero-grid {
+  padding-top: 36px;
+}
+.rodape-bandeirinhas {
+  top: 0;
+  opacity: 0.9;
+}
+
+/* ---------- P1/P8: sublinhado de pincel em "Feira!" ---------- */
+.pincel {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.pincel svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.12em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.pincel path {
+  fill: none;
+  stroke: var(--mostarda);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* ---------- P1: selo "Hoje tem feira" ---------- */
+.selo-feira {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  margin: 0 0 4px;
+  border-radius: 999px;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-suave);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--musgo-escuro);
+  white-space: nowrap;
+}
+.selo-ponto {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mostarda);
+  flex: none;
+}
+.selo-aberto .selo-ponto {
+  background: #2e7d32;
+}
+
+/* ---------- P3: barra de cadastros em /feirantes ---------- */
+.progresso-cadastro {
+  margin: 24px 0 0;
+  max-width: 560px;
+}
+.progresso-cadastro p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+.progresso-cadastro p span {
+  color: var(--cacau-suave);
+}
+.progresso {
+  height: 10px;
+  background: var(--areia-escura);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progresso > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--terracota-escura), var(--mostarda));
+  border-radius: inherit;
+  transform-origin: left;
+}
+
+/* ---------- P3: números da história ---------- */
+.historia-numeros dt {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- P5: barracas "Em breve" ---------- */
+.cartao-em-breve .cartao-foto-vazia {
+  position: relative;
+  overflow: hidden;
+}
+.cartao-em-breve .cartao-foto-vazia::after {
+  content: "";
+  position: absolute;
+  inset: 0 -60px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--papel) 40%, transparent) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+/* ---------- P8: cabeçalho ao rolar e seção atual ---------- */
+.header-pilula {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.site-header.is-rolado .header-pilula {
+  background: var(--papel);
+  box-shadow: var(--sombra-media);
+}
+@media (min-width: 961px) {
+  .main-nav a {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--terracota-escura);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .main-nav a:hover::after,
+  .main-nav a[aria-current]::after {
+    transform: scaleX(1);
+  }
+}
+.main-nav a[aria-current] {
+  color: var(--terracota-escura);
+}
+
+/* ---------- P8: botões ---------- */
+.btn .icone,
+.cartao-link .icone {
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover .icone-seta,
+.cartao-link:hover .icone-seta {
+  transform: translateX(4px);
+}
+.btn-acento {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-acento::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, #ffffff40 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+/* ---------- P8: balão do WhatsApp ---------- */
+.balao-whatsapp {
+  position: fixed;
+  right: 78px;
+  bottom: 26px;
+  z-index: 30;
+  margin: 0;
+  background: var(--papel);
+  color: var(--musgo-escuro);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border-radius: 999px 999px 4px 999px;
+  box-shadow: var(--sombra-media);
+}
+body:has(.carrinho) .balao-whatsapp {
+  display: none;
+}
+
+/* ---------- P8: rodapé com bandeirinhas ---------- */
+.site-footer {
+  padding-top: 80px;
+}
+.footer-base a {
+  color: var(--mostarda-clara);
+}
+
+/* ---------- §4: página /melhorias ---------- */
+.pagina-melhorias {
+  padding-top: 24px;
+}
+.medidores {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 32px;
+}
+.medidor {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-medio);
+  padding: 24px 20px 20px;
+  text-align: center;
+}
+.medidor svg {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  transform: rotate(-90deg);
+}
+.medidor circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.medidor-trilho {
+  stroke: var(--areia);
+}
+.medidor-antes {
+  stroke: var(--areia-escura);
+  stroke-dashoffset: calc(1 - var(--v));
+}
+.medidor-arco {
+  stroke: var(--musgo);
+  stroke-dashoffset: calc(1 - var(--v));
+}
+.medidor-valor {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  height: 140px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.medidor-valor strong {
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--musgo-escuro);
+  font-variant-numeric: tabular-nums;
+}
+.medidor-valor span {
+  font-size: 0.8rem;
+  color: var(--cacau-suave);
+}
+.medidor h3 {
+  margin: 12px 0 4px;
+}
+.medidor-nota {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cacau-suave);
+}
+.melhorias-fonte {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--cacau-suave);
+}
+.melhorias-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top: 24px;
+}
+.melhoria-cartao {
+  background: var(--papel);
+  border-radius: var(--raio-medio);
+  padding: 20px;
+}
+.melhoria-cartao > p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cacau-suave);
+}
+.melhoria-icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--musgo);
+  color: #fff;
+  margin-bottom: 12px;
+}
+.melhoria-numeros {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+  color: var(--cacau-suave);
+}
+.melhoria-numeros > span {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.melhoria-numeros small {
+  font-family: var(--fonte-texto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.melhoria-antes {
+  color: var(--cacau-suave);
+}
+.melhoria-depois {
+  color: var(--musgo);
+}
+.linha-tempo {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--borda);
+}
+.linha-tempo li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.linha-marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--musgo);
+  color: #fff;
+  font-weight: 800;
+}
+.is-pendente .linha-marca {
+  background: var(--mostarda-clara);
+  color: var(--cacau);
+}
+.linha-id {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--terracota-escura);
+  min-width: 2.6em;
+}
+
+/* ---------- Movimento (só para quem não pediu para reduzir) ---------- */
+@keyframes balancar {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translate(-1%, -1%);
+  }
+}
+@keyframes pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes brilho {
+  0%,
+  80% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes pulinho {
+  0%,
+  88%,
+  100% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(-8px);
+  }
+  96% {
+    transform: translateY(0);
+  }
+  98% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes medidor-encher {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes listras {
+  to {
+    transform: translateX(-39.6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* P1 */
+  .bandeirinha {
+    animation: balancar 3s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .hero-moldura img {
+    animation: ken-burns 18s ease-in-out 1s infinite alternate;
+  }
+  .pincel path {
+    animation: desenhar 0.9s var(--ease) 0.5s both;
+  }
+  .selo-ponto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulso 1.6s ease-out infinite;
+  }
+  .hero-texto > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
+  /* P3 */
+  .progresso > span {
+    animation: encher 1.2s var(--ease) 0.3s both;
+  }
+
+  /* P5: cartões mais vivos */
+  .cartao-feirante:hover,
+  .categoria-cartao:hover,
+  .motivo-cartao:hover,
+  .melhoria-cartao:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-media);
+  }
+  .melhoria-cartao {
+    transition:
+      transform var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+  .cartao-feirante:hover .cartao-foto img,
+  .categoria-cartao:hover img,
+  .motivo-cartao:hover img {
+    transform: scale(1.06);
+  }
+  .cartao-link-cardapio:hover .icone {
+    transform: rotate(-12deg);
+  }
+  .cartao-em-breve .cartao-foto-vazia::after {
+    animation: listras 1.6s linear infinite;
+  }
+  .cartao-em-breve .cartao-foto-vazia .icone {
+    animation: balancar 2.4s ease-in-out infinite;
+  }
+
+  /* P6: mapa das barracas */
+  .mapa-entrada-marca,
+  .voce-esta-aqui-marca {
+    position: relative;
+    isolation: isolate;
+  }
+  .mapa-entrada-marca::after,
+  .voce-esta-aqui-marca::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    z-index: -1;
+    animation: pulso 2s ease-out infinite;
+  }
+  .banca-3d {
+    transition: transform var(--dur-rapida) var(--ease);
+  }
+  .mapa-banca:hover .banca-3d,
+  .mapa-banca:focus-visible .banca-3d {
+    transform: scale(1.15);
+  }
+
+  /* P8 */
+  .btn-acento::after {
+    animation: brilho 6s ease-in-out 2s infinite;
+  }
+  .whatsapp-flutuante {
+    animation: pulinho 8s ease-in-out 3s infinite;
+  }
+  .balao-whatsapp {
+    animation: surgir 0.4s var(--ease) both;
+  }
+  .bandeira-404 {
+    transform-box: view-box;
+    transform-origin: 160px 22px;
+    animation: balancar 2.4s ease-in-out infinite;
+  }
+
+  /* §4: medidores enchem ao abrir a página */
+  .medidor-arco {
+    animation: medidor-encher 1.4s var(--ease) 0.3s both;
   }
 }
