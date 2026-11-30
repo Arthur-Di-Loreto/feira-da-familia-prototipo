@@ -26,7 +26,7 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 
 | Métrica | ID | Antes (oficial) | Protótipo fiel | Depois (melhorado) | Meta Etapa 2 | Atingiu? |
 |---|---|---|---|---|---|---|
-| Desempenho Início (celular) | M1.1 | 80 | | | ≥ 90 | |
+| Desempenho Início (celular) | M1.1 | 80 | | 99 | ≥ 90 | sim |
 | LCP Início | M1.2 | 5,0 s | | | ≤ 3,0 s | |
 | CLS | M1.3 | | | | ≤ 0,1 | |
 | Peso Início (celular) | M1.4 | 6,4 MB | | | ≤ 3,5 MB | |
@@ -38,13 +38,13 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Categorias vazias | M3.2 | 1 | | | 0 | |
 | Categorias diferentes entre seções | M3.3 | | | | 0 | |
 | Rotas padrão com 404 | M3.4 | 2 | | | 0 | |
-| Cabeçalhos de segurança ausentes | M5.1 | 5 de 6 | | | ≤ 1 | |
+| Cabeçalhos de segurança ausentes | M5.1 | 5 de 6 | | 0 de 6 na Vercel (publicação oficial) · 5 de 6 no GitHub Pages de testes, que não permite cabeçalhos | ≤ 1 | sim (Vercel) |
 | Gravações direto do navegador no banco | M5.2 | 1 (POST 201) | | | 0 | |
 | Contradição 22 × 19 | M2.5 | 1 | | | 0 | |
 | Perfis completos | M2.1 | 5 de 19 em 25/11 → **8 de 19 em 29/11** (reconfirmar no dia) | | | Condicional | |
 | Barracas "Banca N" | M2.2 | 11 em 25/11 → **8 em 29/11** | | | Condicional | |
 | Cardápios vazios | M2.3 | 11 em 25/11 → **8 em 29/11** | | | Condicional | |
-| Acessibilidade Início (celular) | M6.1 | 96 | | | não piorar | |
+| Acessibilidade Início (celular) | M6.1 | 96 | | 97 | não piorar | sim |
 | Acessos de teste com `?origem=qr` | M7.1 | 0 | | | 1 registrado | |
 
 Data/hora das medições: ______________________ · Responsável: ______________________

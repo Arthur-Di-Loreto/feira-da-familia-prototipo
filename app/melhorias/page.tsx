@@ -11,12 +11,18 @@ export const metadata: Metadata = {
 };
 
 // §4: página para quem não é da área ver o antes × depois.
-// Números de docs/medicoes.md (observações de 29/11/2026). As notas do
-// Lighthouse são da medição local preliminar (mesmo notebook para os dois).
+// Números de docs/medicoes.md. Desempenho e acessibilidade: PageSpeed Insights
+// (celular, página inicial). Segurança: os 6 cabeçalhos do next.config.ts, que
+// valem na publicação oficial na Vercel (o GitHub Pages de testes não os envia).
 const MEDIDORES: { titulo: string; antes: number; depois: number; nota: string }[] = [
-  { titulo: "Velocidade no celular", antes: 57, depois: 81, nota: "Nota de desempenho (Lighthouse, de 0 a 100)" },
-  { titulo: "Acessibilidade", antes: 96, depois: 100, nota: "Facilidade de uso para todas as pessoas (0 a 100)" },
-  { titulo: "Proteções de segurança", antes: 1, depois: 6, nota: "Cabeçalhos de segurança presentes, de 6" },
+  { titulo: "Velocidade no celular", antes: 80, depois: 99, nota: "Nota de desempenho (PageSpeed, de 0 a 100)" },
+  { titulo: "Acessibilidade", antes: 96, depois: 97, nota: "Facilidade de uso para todas as pessoas (PageSpeed, de 0 a 100)" },
+  {
+    titulo: "Proteções de segurança",
+    antes: 1,
+    depois: 6,
+    nota: "Cabeçalhos de segurança presentes, de 6, quando publicado em hospedagem com servidor (Vercel).",
+  },
 ];
 
 const CARTOES: { icone: NomeIcone; titulo: string; antes: string; depois: string; frase: string }[] = [
@@ -134,8 +140,8 @@ export default function PaginaMelhorias() {
             ))}
           </ul>
           <p className="melhorias-fonte">
-            Medição preliminar de 29/11/2026, no mesmo notebook para os dois sites (Lighthouse no modo celular,
-            mediana de 3 execuções no protótipo). Detalhes em <code>docs/medicoes.md</code>.
+            Notas do PageSpeed Insights no modo celular, página inicial, site oficial × protótipo publicado.
+            Segurança: 6 de 6 cabeçalhos quando publicado em hospedagem com servidor (Vercel). Detalhes em <code>docs/medicoes.md</code>.
           </p>
         </div>
       </section>

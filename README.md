@@ -108,6 +108,8 @@ $env:GITHUB_PAGES='true'; $env:NEXT_PUBLIC_BASE_PATH='/feira-da-familia-prototip
 | Termos de busca | 8 de 10 | 10 de 10 |
 | Categoria vazia | 1 | 0 |
 
+**PageSpeed Insights** (celular, Início), site oficial × protótipo publicado: Desempenho **80 → 99**, Acessibilidade **96 → 97**. Segurança: quando publicado em hospedagem com servidor (Vercel, a publicação oficial), 6 de 6 cabeçalhos. O GitHub Pages, usado só para testes, não deixa enviar cabeçalhos e fica com 1 de 6.
+
 O roteiro completo, a tabela oficial (PageSpeed Insights, 3 execuções, mediana) e as observações estão em [`docs/medicoes.md`](docs/medicoes.md).
 
 > ⚠️ As mudanças visuais da próxima seção entraram **depois** dessa medição. Antes de entregar, é preciso medir de novo (meta: Desempenho ≥ 90 e CLS = 0). Se o desempenho cair, a primeira coisa a desligar é o zoom lento da foto do banner (`.hero-moldura img { animation: ken-burns … }` em `app/globals.css`).
