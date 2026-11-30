@@ -44,22 +44,22 @@ const CARTOES: { icone: NomeIcone; titulo: string; antes: string; depois: string
     icone: "xmark",
     titulo: "Páginas com erro 404",
     antes: "2",
-    depois: "0",
-    frase: "O ícone da aba e o “instalar app” do celular voltaram a funcionar.",
+    depois: "1",
+    frase: "O ícone da aba voltou a funcionar e o aplicativo instalável tem manifesto (/manifest.webmanifest).",
   },
   {
     icone: "calendar-days",
     titulo: "Tempo para a foto principal aparecer",
-    antes: "7,6 s",
-    depois: "3,7 s",
+    antes: "5,0 s",
+    depois: "2,6 s",
     frase: "A primeira imagem chega na metade do tempo.",
   },
   {
     icone: "map",
     titulo: "Dados baixados ao abrir a Início",
-    antes: "3.355 KiB",
-    depois: "638 KiB",
-    frase: "Cerca de 5 vezes menos internet gasta no celular.",
+    antes: "9,3 MB",
+    depois: "3,1 MB",
+    frase: "De recursos carregados: cerca de 3 vezes menos internet gasta no celular.",
   },
   {
     icone: "people-group",
@@ -140,8 +140,8 @@ export default function PaginaMelhorias() {
             ))}
           </ul>
           <p className="melhorias-fonte">
-            Notas do PageSpeed Insights no modo celular, página inicial, site oficial × protótipo publicado.
-            Segurança: 6 de 6 cabeçalhos quando publicado em hospedagem com servidor (Vercel). Detalhes em <code>docs/medicoes.md</code>.
+            Medição de 30/11/2026 com o PageSpeed Insights (modo celular) e o DevTools. Detalhes em{" "}
+            <code>docs/medicoes.md</code>.
           </p>
         </div>
       </section>

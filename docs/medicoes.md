@@ -27,9 +27,9 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Métrica | ID | Antes (oficial) | Protótipo fiel | Depois (melhorado) | Meta Etapa 2 | Atingiu? |
 |---|---|---|---|---|---|---|
 | Desempenho Início (celular) | M1.1 | 80 | | 99 | ≥ 90 | sim |
-| LCP Início | M1.2 | 5,0 s | | | ≤ 3,0 s | |
+| LCP Início | M1.2 | 5,0 s | | 2,6 s | ≤ 3,0 s | sim |
 | CLS | M1.3 | | | | ≤ 0,1 | |
-| Peso Início (celular) | M1.4 | 6,4 MB | | | ≤ 3,5 MB | |
+| Peso Início (celular) | M1.4 | 6,4 MB | | 3,1 MB de recursos carregados (DevTools, 30/11; oficial 9,3 MB na mesma medição) | ≤ 3,5 MB | sim |
 | Requisições Início | M1.5 | 107 | | | ≤ 80 | |
 | Peso /feirantes (celular) | M1.6 | 3,1 MB | | | ≤ 1,5 MB | |
 | Tamanho do ícone | M1.7 | 1.862 kB | | | ≤ 50 kB | |
@@ -37,7 +37,7 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Termos que acham a barraca | M3.1 | 4 de 10 | | | ≥ 9 de 10 | |
 | Categorias vazias | M3.2 | 1 | | | 0 | |
 | Categorias diferentes entre seções | M3.3 | | | | 0 | |
-| Rotas padrão com 404 | M3.4 | 2 | | | 0 | |
+| Rotas padrão com 404 | M3.4 | 2 | | 1 (ícone da aba corrigido; manifesto em `/manifest.webmanifest`) | 0 | não |
 | Cabeçalhos de segurança ausentes | M5.1 | 5 de 6 | | 0 de 6 na Vercel (publicação oficial) · 5 de 6 no GitHub Pages de testes, que não permite cabeçalhos | ≤ 1 | sim (Vercel) |
 | Gravações direto do navegador no banco | M5.2 | 1 (POST 201) | | | 0 | |
 | Contradição 22 × 19 | M2.5 | 1 | | | 0 | |
@@ -47,7 +47,19 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Acessibilidade Início (celular) | M6.1 | 96 | | 97 | não piorar | sim |
 | Acessos de teste com `?origem=qr` | M7.1 | 0 | | | 1 registrado | |
 
-Data/hora das medições: ______________________ · Responsável: ______________________
+Data/hora das medições: 30/11/2026 (M1.1, M1.2, M1.4, M3.4, M6.1) · Responsável: ______________________
+
+## Medição de 30/11/2026 (usada na página `/melhorias`)
+
+| Medida | Ferramenta | Oficial | Protótipo melhorado |
+|---|---|---|---|
+| Desempenho Início | PageSpeed Insights, celular | 80 | 99 |
+| Acessibilidade Início | PageSpeed Insights, celular | 96 | 97 |
+| LCP Início (tempo até a foto principal) | PageSpeed Insights, celular | 5,0 s | 2,6 s |
+| Recursos carregados na Início | DevTools, modo celular | 9,3 MB | 3,1 MB |
+| Rotas padrão com 404 | — | 2 | 1 (o ícone da aba voltou a funcionar; o app instalável tem manifesto em `/manifest.webmanifest`) |
+
+> O “antes” de M1.4 na tabela acima (6,4 MB) foi medido em outro dia e pode ser outra coluna do DevTools (transferido × recursos). Na comparação de 30/11, os dois sites foram medidos da mesma forma: 9,3 MB → 3,1 MB de recursos.
 
 ## Observações já registradas (29/11/2026, ~12h, Cuiabá)
 
