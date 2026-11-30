@@ -3,8 +3,7 @@
 Protótipo do site da **Feira da Família** (Cohab Cristo Rei, Várzea Grande/MT) com as melhorias priorizadas no plano GQM da Etapa 1 — disciplina Métricas em Engenharia de Software, UNIVAG.
 
 - **Antes (site oficial):** https://peifeirafamilia.vercel.app
-- **Protótipo fiel (tag `V1-v0-fiel`):** _colar a URL do preview da Vercel_
-- **Protótipo melhorado (tag `V1-v1-melhorado`):** _colar a URL de produção da Vercel_
+- **Depois (protótipo melhorado):** https://arthur-di-loreto.github.io/feira-da-familia-prototipo/
 
 > ⚠️ O grupo não tem acesso ao código nem ao banco do site oficial. Este protótipo é uma **cópia reconstruída** (mesmos textos, fotos, 19 barracas e páginas), publicada em endereço próprio, para medir o efeito de cada melhoria.
 >
@@ -27,8 +26,7 @@ npm run build && npm run start   # versão de produção
 2. **Root Directory: `V1`** (o código fica nesta pasta, não na raiz). Framework: Next.js (automático). Nenhuma variável secreta é necessária.
 3. Opcional: variável `NEXT_PUBLIC_SITE_URL` com a URL final (senão usa a URL de produção da Vercel automaticamente).
 4. Depois do primeiro deploy: **Project → Analytics → Enable** (Web Analytics) e fazer **Redeploy**.
-5. Versão fiel para o comparativo: na Vercel, abrir o deploy do commit da tag `V1-v0-fiel` (ou criar um branch nela: `git branch v1-fiel V1-v0-fiel && git push origin v1-fiel`, que gera uma URL de preview própria).
-6. **Gerar os QR Codes de novo com a URL real:** `npm run qr -- https://<seu-projeto>.vercel.app` (os da pasta `qr/` apontam para a URL provisória `https://feira-da-familia-v1.vercel.app`).
+5. **Gerar os QR Codes de novo com a URL real:** `npm run qr -- https://<seu-projeto>.vercel.app` (os da pasta `qr/` apontam para a URL provisória `https://feira-da-familia-v1.vercel.app`).
 
 ## Como publicar no GitHub Pages
 
@@ -41,20 +39,21 @@ No GitHub Pages o build usa `GITHUB_PAGES=true` e `NEXT_PUBLIC_BASE_PATH=/feira-
 
 > ⚠️ O GitHub Pages não deixa o site enviar cabeçalhos HTTP nem roda o Vercel Analytics. Lá, **B06 (cabeçalhos de segurança) e B14 (analytics) ficam sem efeito**, e as imagens não passam pelo otimizador do Next (as de `public/img/otimizado` já vêm reduzidas). Os QR Codes de `qr/` precisam ser gerados de novo com a URL do Pages: `npm run qr -- https://arthur-di-loreto.github.io/feira-da-familia-prototipo`.
 
-## Melhorias e commits (para medir o efeito de cada uma)
+## Melhorias aplicadas
 
-| Ordem | Commit | Item | O que mudou | Como verificar |
-|---|---|---|---|---|
-| 1 | `a822460` (tag `V1-v0-fiel`) | B00 | Cópia fiel, **com** os problemas do oficial | Comparar com o oficial (seção 8 do prompt) |
-| 2 | `4e220db` | B10 | “22 feirantes” → `feirantes.length` (19) no texto e no contador | Início → “Nossa história” |
-| 3 | `c0bc1cf` | B05 | `icon.png` 1.817 kB → 2 kB; `/favicon.ico` e `/manifest.json` criados; ícones 32/180/192/512 | `npm run verificar` |
-| 4 | `691fd9e` | RF-04 | 404 em português, com “Voltar ao início” e “Ver feirantes” | Abrir `/qualquer-coisa` |
-| 5 | `e0e3553` | B06 | CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS | securityheaders.com / `npm run verificar` |
-| 6 | `14b2a85` | B04 | Ícones em SVG inline (sai o Font Awesome do CDN), banner com 1 foto, sem carrossel/mancha/animação, `next/image` em tudo, fotos reduzidas, mapa do Google sob demanda, mapa das barracas sem JS | PageSpeed / DevTools |
-| 7 | `4404be5` | B02 | Busca sem acento em nome, categoria, descrição e cardápio; chips gerados dos dados com contagem; `?q=` e `?cat=`; selo “Em breve” | `/feirantes`, 10 termos |
-| 8 | `95ff8f0` | B14 | Vercel Web Analytics + eventos + `?origem=`; 20 QR Codes em `qr/` | `/?origem=qr` no painel |
-| 9 | `ce3d25f` | — | Scripts `perfis` e `verificar` | `npm run perfis` |
-| 10 | (tag `V1-v1-melhorado`) | B01 | Kit de coleta + documentação | `docs/` |
+O ponto de partida (B00) foi uma cópia fiel ao oficial, **com** os problemas dele. Sobre ela entraram, nesta ordem:
+
+| Ordem | Item | O que mudou | Como verificar |
+|---|---|---|---|
+| 1 | B10 | “22 feirantes” → `feirantes.length` (19) no texto e no contador | Início → “Nossa história” |
+| 2 | B05 | `icon.png` 1.817 kB → 2 kB; `/favicon.ico` e `/manifest.json` criados; ícones 32/180/192/512 | `npm run verificar` |
+| 3 | RF-04 | 404 em português, com “Voltar ao início” e “Ver feirantes” | Abrir `/qualquer-coisa` |
+| 4 | B06 | CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS | securityheaders.com / `npm run verificar` |
+| 5 | B04 | Ícones em SVG inline (sai o Font Awesome do CDN), banner com 1 foto, sem carrossel/mancha/animação, `next/image` em tudo, fotos reduzidas, mapa do Google sob demanda, mapa das barracas sem JS | PageSpeed / DevTools |
+| 6 | B02 | Busca sem acento em nome, categoria, descrição e cardápio; chips gerados dos dados com contagem; `?q=` e `?cat=`; selo “Em breve” | `/feirantes`, 10 termos |
+| 7 | B14 | Vercel Web Analytics + eventos + `?origem=`; 20 QR Codes em `qr/` | `/?origem=qr` no painel |
+| 8 | — | Scripts `perfis` e `verificar` | `npm run perfis` |
+| 9 | B01 | Kit de coleta + documentação | `docs/` |
 
 B03 (endereço/horário/telefone) está **condicional**: o código já usa um único arquivo (`data/feira.ts`) para rodapé, Início, “Traçar rota” e JSON-LD, mas os valores continuam os do oficial (só o bairro) até a coordenação confirmar rua e número.
 
@@ -109,9 +108,9 @@ assets/         ícone original do site oficial (fonte para gerar os leves)
 - [ ] Reivindicar o Google Maps da feira (coordenação) — fora do escopo.
 - [ ] Publicar, ativar o Analytics e gerar os QR Codes com a URL real.
 
-## Mudanças depois da versão medida (`V1-v1-melhorado`)
+## Mudanças depois da versão medida
 
-Feitas a pedido do grupo, em commits separados, para não misturar com a medição antes × depois:
+Feitas a pedido do grupo depois das melhorias acima (não fazem parte da medição antes × depois):
 
 - **Animações suaves (ease-in)** — só CSS, desligadas com “reduzir movimento”; o texto nunca fica escondido.
 - **Ajustes de design**:

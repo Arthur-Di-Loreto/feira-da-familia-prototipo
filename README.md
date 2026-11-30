@@ -3,9 +3,7 @@
 Protótipo do site da **Feira da Família** (Cohab Cristo Rei, Várzea Grande/MT), feito na **Etapa 2** da 2ª IA da disciplina **Métricas em Engenharia de Software** (UNIVAG, turmas IENS262AA/IENS262NA, professora Rosa Odete C. Silva).
 
 - **Site oficial analisado (o “antes”):** https://peifeirafamilia.vercel.app
-- **Protótipo fiel, sem melhorias (tag `V1-v0-fiel`):** _colar a URL do preview da Vercel_
-- **Protótipo melhorado (tag `V1-v1-melhorado`):** _colar a URL de produção da Vercel_
-- **Protótipo no GitHub Pages:** https://arthur-di-loreto.github.io/feira-da-familia-prototipo/
+- **Protótipo melhorado (o “depois”):** https://arthur-di-loreto.github.io/feira-da-familia-prototipo/
 
 > ⚠️ O grupo não tem acesso ao código nem ao banco do site oficial. Este repositório é uma **cópia reconstruída**, usada para medir o efeito das melhorias. O comparativo declara essa diferença.
 
@@ -20,7 +18,7 @@ V1/              o protótipo (Next.js): código, scripts, QR Codes e documenta�
 feirantes.json   dados das 19 barracas coletados do site oficial em 29/11/2026
 ```
 
-Os detalhes do protótipo (commits de cada melhoria, scripts, analytics, limitações e pendências) estão em [`V1/README.md`](V1/README.md).
+Os detalhes do protótipo (melhorias aplicadas, scripts, analytics, limitações e pendências) estão em [`V1/README.md`](V1/README.md).
 
 ## Como rodar
 
@@ -68,7 +66,7 @@ Os valores medidos ficam em [`V1/docs/medicoes.md`](V1/docs/medicoes.md).
 
 ## Documentação
 
-- [`V1/README.md`](V1/README.md) — protótipo: melhorias, commits, scripts, limitações
+- [`V1/README.md`](V1/README.md) — protótipo: melhorias, scripts, limitações
 - [`V1/docs/medicoes.md`](V1/docs/medicoes.md) — roteiro e tabela de medições
 - [`V1/docs/kit-coleta-mutirao.md`](V1/docs/kit-coleta-mutirao.md) — kit de coleta do mutirão (B01)
 
