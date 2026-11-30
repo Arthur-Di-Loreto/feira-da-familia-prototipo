@@ -1,0 +1,21 @@
+arquivo,codigo,nome,url
+geral,,"Geral",https://feira-da-familia-v1.vercel.app/?origem=qr
+banca-1,B01,"Barraca da Fersil",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-1&origem=qr
+banca-2,B02,"Banca 2",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-2&origem=qr
+banca-3,B03,"Barraca da Ana Lúcia",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-3&origem=qr
+banca-4,B04,"Barraca da Tia Lili",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-4&origem=qr
+banca-5,B05,"Banca 5",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-5&origem=qr
+banca-6,B06,"Banca 6",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-6&origem=qr
+banca-7,B07,"Banca 7",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-7&origem=qr
+banca-8,B08,"Banca 8",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-8&origem=qr
+banca-9,B09,"Mania de Batata",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-9&origem=qr
+banca-10,B10,"Banca 10",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-10&origem=qr
+banca-11,B11,"Banca 11",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-11&origem=qr
+banca-12,B12,"Banca 12",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-12&origem=qr
+banca-13,B13,"Delícias da Nilza",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-13&origem=qr
+banca-14,B14,"MK Massas",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-14&origem=qr
+banca-15,B15,"Barraca da Nádia",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-15&origem=qr
+banca-16,B16,"Barraca da Dani Cris e Família",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-16&origem=qr
+banca-17,B17,"Delícias 3 Marias",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-17&origem=qr
+banca-18,B18,"A Famosa Garapa do Seu Rubens",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-18&origem=qr
+banca-19,B19,"Brinquedos da Tia Dani",https://feira-da-familia-v1.vercel.app/feirantes?perfil=banca-19&origem=qr
