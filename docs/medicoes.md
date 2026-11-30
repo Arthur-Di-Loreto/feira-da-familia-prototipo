@@ -37,7 +37,7 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Termos que acham a barraca | M3.1 | 4 de 10 | | | ≥ 9 de 10 | |
 | Categorias vazias | M3.2 | 1 | | | 0 | |
 | Categorias diferentes entre seções | M3.3 | | | | 0 | |
-| Rotas padrão com 404 | M3.4 | 2 | | 1 (ícone da aba corrigido; manifesto em `/manifest.webmanifest`) | 0 | não |
+| Rotas padrão com 404 | M3.4 | 2 | | 0 (`/favicon.ico`, `/manifest.json` e `/manifest.webmanifest` respondem 200) | 0 | sim |
 | Cabeçalhos de segurança ausentes | M5.1 | 5 de 6 | | 0 de 6 na Vercel (publicação oficial) · 5 de 6 no GitHub Pages de testes, que não permite cabeçalhos | ≤ 1 | sim (Vercel) |
 | Gravações direto do navegador no banco | M5.2 | 1 (POST 201) | | | 0 | |
 | Contradição 22 × 19 | M2.5 | 1 | | | 0 | |
@@ -57,7 +57,7 @@ Data/hora das medições: 30/11/2026 (M1.1, M1.2, M1.4, M3.4, M6.1) · Responsá
 | Acessibilidade Início | PageSpeed Insights, celular | 96 | 97 |
 | LCP Início (tempo até a foto principal) | PageSpeed Insights, celular | 5,0 s | 2,6 s |
 | Recursos carregados na Início | DevTools, modo celular | 9,3 MB | 3,1 MB |
-| Rotas padrão com 404 | — | 2 | 1 (o ícone da aba voltou a funcionar; o app instalável tem manifesto em `/manifest.webmanifest`) |
+| Rotas padrão com 404 | — | 2 | 0 (o ícone da aba voltou a funcionar; `/manifest.json` criado no commit `e959698`, junto do `/manifest.webmanifest`) |
 
 > O “antes” de M1.4 na tabela acima (6,4 MB) foi medido em outro dia e pode ser outra coluna do DevTools (transferido × recursos). Na comparação de 30/11, os dois sites foram medidos da mesma forma: 9,3 MB → 3,1 MB de recursos.
 

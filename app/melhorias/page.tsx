@@ -44,8 +44,8 @@ const CARTOES: { icone: NomeIcone; titulo: string; antes: string; depois: string
     icone: "xmark",
     titulo: "Páginas com erro 404",
     antes: "2",
-    depois: "1",
-    frase: "O ícone da aba voltou a funcionar e o aplicativo instalável tem manifesto (/manifest.webmanifest).",
+    depois: "0",
+    frase: "O ícone da aba e o manifesto do aplicativo instalável (/manifest.json) voltaram a funcionar.",
   },
   {
     icone: "calendar-days",
