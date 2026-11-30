@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { feira } from "@/data/feira";
 
 // No GitHub Pages o site fica em /<repositório>; os caminhos levam o prefixo.
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -7,9 +8,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Feira da Família – Cohab Cristo Rei",
-    short_name: "Feira da Família",
-    description: "Feira comunitária do bairro Cohab Cristo Rei, em Várzea Grande (MT). Toda sexta-feira, das 18h às 23h.",
+    name: `${feira.nome} – ${feira.bairro}`,
+    short_name: feira.nome,
+    description: `Feira comunitária do bairro ${feira.bairro}, em ${feira.cidade} (${feira.estado}). Toda ${feira.horarioCompleto.toLowerCase()}.`,
     lang: "pt-BR",
     start_url: `${base}/?origem=app`,
     scope: `${base}/`,

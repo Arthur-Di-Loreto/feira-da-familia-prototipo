@@ -4,6 +4,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Medicao } from "@/components/Medicao";
 import { Revelar } from "@/components/Revelar";
 import { Rodape } from "@/components/Rodape";
+import { feira } from "@/data/feira";
 import { DESCRICAO_SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -20,8 +21,7 @@ const inter = Inter({
 });
 
 const TITULO_OG = "Feira da Família | Toda sexta no Cristo Rei";
-const ALT_OG =
-  "Feira da Família à noite, com bandeirinhas e famílias entre as barracas. Toda sexta, das 18h às 23h, no Cohab Cristo Rei, Várzea Grande (MT).";
+const ALT_OG = `${feira.nome} à noite, com bandeirinhas e famílias entre as barracas. Toda sexta, ${feira.horarioCurto}, no ${feira.bairro}, ${feira.cidade} (${feira.estado}).`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

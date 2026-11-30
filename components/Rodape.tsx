@@ -19,7 +19,7 @@ export function Rodape() {
             </Link>
             <p className="footer-slogan">Feita pela comunidade, para a comunidade.</p>
             <p className="footer-texto">
-              Feira comunitária do bairro Cristo Rei, em Várzea Grande, organizada pelos próprios moradores e
+              Feira comunitária do bairro {feira.bairro}, em {feira.cidade}, organizada pelos próprios moradores e
               feirantes.
             </p>
           </div>
@@ -30,7 +30,7 @@ export function Rodape() {
                 <Icone nome="location-dot" /> {feira.enderecoLinha1}
               </li>
               <li>
-                <Icone nome="calendar-days" /> {feira.diaSemana}, {feira.horarioCurto}
+                <Icone nome="calendar-days" /> {feira.horarioCompleto}
               </li>
               <li>
                 <a href={feira.whatsappUrl} target="_blank" rel="noopener noreferrer">

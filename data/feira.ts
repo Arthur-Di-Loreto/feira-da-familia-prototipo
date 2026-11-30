@@ -1,36 +1,57 @@
-// Dados gerais da feira, num único lugar (B03).
-// Valores copiados do site oficial em 29/11/2026. O site oficial NÃO informa
-// rua nem número: enquanto a coordenação não confirmar, o endereço fica só no
-// nível do bairro (ver "Limitações" no README).
-import dados from "./feirantes.json";
+// Fonte única dos dados gerais da feira (B03): nome, endereço, horário e
+// contatos da organização. Todas as telas, o JSON-LD e os metadados leem daqui;
+// não digite esses valores direto nos componentes.
+// O site oficial NÃO informa rua nem número: enquanto a coordenação não
+// confirmar, o endereço fica só no nível do bairro (ver "Limitações" no README).
 
-const f = dados.feira;
+const nome = "Feira da Família";
+const bairro = "Cohab Cristo Rei";
+const cidade = "Várzea Grande";
+const estado = "MT";
+const estadoNome = "Mato Grosso";
+const diaSemana = "Sexta-feira";
+const horaAbre = 18;
+const horaFecha = 23;
+const horarioCurto = `das ${horaAbre}h às ${horaFecha}h`;
+const whatsapp = "5565992811693";
+const instagram = "@feira_coabcristorei";
 
 export const feira = {
-  nome: f.nome,
-  bairro: f.bairro,
-  cidade: f.cidade,
-  uf: f.uf,
+  nome,
+  bairro,
+  cidade,
+  estado,
+  estadoNome,
   /** Linha 1 do endereço, como o site oficial mostra. */
-  enderecoLinha1: `Bairro ${f.bairro}`,
+  enderecoLinha1: `Bairro ${bairro}`,
   /** Linha 2 do endereço, como o site oficial mostra. */
-  enderecoLinha2: `${f.cidade} — Mato Grosso`,
+  enderecoLinha2: `${cidade} — ${estadoNome}`,
+  /** Endereço exibido numa linha só. */
+  endereco: `Bairro ${bairro}, ${cidade} — ${estadoNome}`,
   /** Rua e número: pendente de confirmação pela coordenação. */
   rua: null as string | null,
   numero: null as string | null,
-  diaSemana: "Sexta-feira",
-  horario: "Das 18h às 23h",
-  horarioCurto: "das 18h às 23h",
-  abre: "18:00",
-  fecha: "23:00",
-  whatsapp: f.whatsapp_organizacao,
-  whatsappUrl: f.whatsapp_url,
-  whatsappUrlComTexto: f.whatsapp_url_com_texto,
-  instagram: f.instagram,
-  instagramUrl: f.instagram_url,
-  registro: f.registro,
-  lideranca: f.lideranca,
-  coordenadora: f.coordenadora_2026,
+  diaSemana,
+  horaAbre,
+  horaFecha,
+  /** "Sexta-feira, das 18h às 23h" */
+  horarioCompleto: `${diaSemana}, ${horarioCurto}`,
+  /** "Das 18h às 23h" */
+  horario: horarioCurto.charAt(0).toUpperCase() + horarioCurto.slice(1),
+  /** "das 18h às 23h" */
+  horarioCurto,
+  abre: `${horaAbre}:00`,
+  fecha: `${horaFecha}:00`,
+  /** Número para o wa.me (55 + DDD + número). */
+  whatsapp,
+  whatsappExibido: "(65) 99281-1693",
+  whatsappUrl: `https://wa.me/${whatsapp}`,
+  whatsappUrlComTexto: `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Olá! Vim pelo site da ${nome}.`)}`,
+  instagram,
+  instagramUrl: `https://instagram.com/${instagram.slice(1)}`,
+  registro: "6 de dezembro de 2008",
+  lideranca: "Dona Carmen",
+  coordenadora: "Nádia",
 };
 
 /** Texto usado na busca do Google Maps (o mesmo do site oficial). */
@@ -53,5 +74,5 @@ export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
 )}&output=embed`;
 
 export const whatsappParticipar = `https://wa.me/${feira.whatsapp}?text=${encodeURIComponent(
-  "Olá! Tenho interesse em participar da Feira da Família como feirante.",
+  `Olá! Tenho interesse em participar da ${feira.nome} como feirante.`,
 )}`;

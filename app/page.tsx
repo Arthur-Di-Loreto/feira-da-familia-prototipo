@@ -60,8 +60,8 @@ const jsonLd = {
   address: {
     "@type": "PostalAddress",
     streetAddress: feira.rua && feira.numero ? `${feira.rua}, ${feira.numero}` : feira.enderecoLinha1,
-    addressLocality: feira.enderecoLinha2,
-    addressRegion: feira.uf,
+    addressLocality: feira.cidade,
+    addressRegion: feira.estado,
     addressCountry: "BR",
   },
   openingHoursSpecification: {

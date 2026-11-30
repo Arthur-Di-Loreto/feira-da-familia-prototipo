@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { mapsEmbedUrl } from "@/data/feira";
+import { feira, mapsEmbedUrl } from "@/data/feira";
 import { Icone } from "./Icone";
 
 // B04: o mapa do Google (iframe de ~1 MB) só carrega quando a pessoa pede.
@@ -12,7 +12,7 @@ export function MapaGoogle() {
     <div className="mapa-google">
       {carregar ? (
         <iframe
-          title="Mapa de localização da Feira da Família em Várzea Grande - MT"
+          title={`Mapa de localização da ${feira.nome} em ${feira.cidade} - ${feira.estado}`}
           src={mapsEmbedUrl}
           referrerPolicy="no-referrer-when-downgrade"
         />
