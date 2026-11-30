@@ -1,0 +1,601 @@
+{
+  "fonte": "https://peifeirafamilia.vercel.app (coletado em 29/11/2026, ~11:50, horário de Cuiabá)",
+  "feira": {
+    "nome": "Feira da Família",
+    "bairro": "Cohab Cristo Rei",
+    "cidade": "Várzea Grande",
+    "uf": "MT",
+    "endereco_exibido": "Bairro Cohab Cristo Rei, Várzea Grande — Mato Grosso (sem rua e número)",
+    "horario": "Sexta-feira, das 18h às 23h",
+    "whatsapp_organizacao": "5565992811693",
+    "whatsapp_url": "https://wa.me/5565992811693",
+    "whatsapp_url_com_texto": "https://wa.me/5565992811693?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Feira%20da%20Fam%C3%ADlia.",
+    "instagram": "@feira_coabcristorei",
+    "instagram_url": "https://instagram.com/feira_coabcristorei",
+    "registro": "6 de dezembro de 2008",
+    "lideranca": "Dona Carmen",
+    "coordenadora_2026": "Nádia"
+  },
+  "categorias_na_home": {
+    "Alimentação": 13,
+    "Bebidas": 2,
+    "Doces": 1,
+    "Produtos locais": 2,
+    "Brinquedos / Entretenimento": 1
+  },
+  "filtro_do_site_tem_categoria_vazia": "Artesanato (aparece em /feirantes, mas nenhuma barraca usa)",
+  "feirantes": [
+    {
+      "slug": "banca-1",
+      "codigo": "B01",
+      "nome": "Barraca da Fersil",
+      "nome_e_generico": false,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Yakisoba e arroz gourmet. O arroz gourmet acompanha feijão, farofa e salada.",
+      "telefones": [
+        "(65) 99286-0848",
+        "(65) 99205-6359"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Arroz Gourmet",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Yakisoba de Frango",
+          "preco": "R$ 27,00"
+        },
+        {
+          "item": "Yakisoba de Carne",
+          "preco": "R$ 28,00"
+        },
+        {
+          "item": "Yakisoba Misto",
+          "preco": "R$ 30,00"
+        }
+      ],
+      "completo": false
+    },
+    {
+      "slug": "banca-2",
+      "codigo": "B02",
+      "nome": "Banca 2",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Doces",
+      "descricao": "Doces gourmet.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-3",
+      "codigo": "B03",
+      "nome": "Barraca da Ana Lúcia",
+      "nome_e_generico": false,
+      "responsavel": "Ana Lúcia",
+      "categoria": "Alimentação",
+      "descricao": "Sabor caseiro, feito com amor! Pamonha, curau, torta de frango no pote, bolo de mandioca, manga temperada e brinquedos. Encomendas pelo WhatsApp.",
+      "telefones": [
+        "(65) 9208-5601"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Bolo de Mandioca",
+          "preco": "R$ 20,00"
+        },
+        {
+          "item": "Manga Temperada",
+          "preco": "R$ 15,00"
+        },
+        {
+          "item": "Torta de Frango no Pote",
+          "preco": "R$ 12,00"
+        },
+        {
+          "item": "Curau",
+          "preco": "R$ 12,00"
+        },
+        {
+          "item": "Pamonha Simples com Queijo",
+          "preco": "R$ 13,00"
+        },
+        {
+          "item": "Pamonha Especial",
+          "preco": "R$ 15,00"
+        },
+        {
+          "item": "Brinquedos infantis",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-4",
+      "codigo": "B04",
+      "nome": "Barraca da Tia Lili",
+      "nome_e_generico": false,
+      "responsavel": "Liliana",
+      "categoria": "Alimentação",
+      "descricao": "Sabor que acolhe! Peixe frito, prato de tambaqui, calabresa acebolada, espetinhos, tapiocas e bebidas geladas.",
+      "telefones": [
+        "(65) 9988-6554"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Porção de peixe (500 g)",
+          "preco": "R$ 50,00"
+        },
+        {
+          "item": "Prato de peixe",
+          "preco": "R$ 35,00"
+        },
+        {
+          "item": "Porção de calabresa acebolada (300 g)",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Espeto completo",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Espeto simples",
+          "preco": "R$ 15,00"
+        },
+        {
+          "item": "Tapioca de carne seca com banana-da-terra",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Tapioca de frango com catupiry",
+          "preco": "R$ 20,00"
+        },
+        {
+          "item": "Tapioca de presunto e queijo",
+          "preco": "R$ 20,00"
+        },
+        {
+          "item": "Tapioca de beijinho",
+          "preco": "R$ 20,00"
+        },
+        {
+          "item": "Tapioca de brigadeiro",
+          "preco": "R$ 20,00"
+        },
+        {
+          "item": "Água mineral com gás",
+          "preco": "R$ 5,00"
+        },
+        {
+          "item": "Água mineral sem gás",
+          "preco": "R$ 4,00"
+        },
+        {
+          "item": "Refrigerante lata",
+          "preco": "R$ 6,00"
+        },
+        {
+          "item": "Refrigerante 1 litro",
+          "preco": "R$ 10,00"
+        },
+        {
+          "item": "Refrigerante 1,5 litro",
+          "preco": "R$ 15,00"
+        },
+        {
+          "item": "Cerveja Heineken lata (350 ml)",
+          "preco": "R$ 10,00"
+        },
+        {
+          "item": "Cerveja lata (269 ml)",
+          "preco": "R$ 6,00"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-5",
+      "codigo": "B05",
+      "nome": "Banca 5",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Galinha com arroz, Maria Izabel e carne de porco com arroz.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-6",
+      "codigo": "B06",
+      "nome": "Banca 6",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Batata gourmet.",
+      "telefones": [
+        "(65) 9932-3055"
+      ],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-7",
+      "codigo": "B07",
+      "nome": "Banca 7",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Cachorro-quente, pudim e bolo de pote.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-8",
+      "codigo": "B08",
+      "nome": "Banca 8",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Pastel, bolos em fatias e milho.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-9",
+      "codigo": "B09",
+      "nome": "Mania de Batata",
+      "nome_e_generico": false,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Muito mais que batata, é paixão! Batata recheada e cuscuz recheado, com sabor e qualidade em cada mordida.",
+      "telefones": [
+        "(65) 99255-0148",
+        "(65) 9214-1715"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Batata recheada de strogonoff de carne",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Batata recheada de strogonoff de frango",
+          "preco": "R$ 28,00"
+        },
+        {
+          "item": "Batata recheada de carne de panela",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Cuscuz recheado de carne de panela",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Cuscuz recheado de carne seca",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Cuscuz recheado de frango",
+          "preco": "R$ 20,00"
+        }
+      ],
+      "completo": false
+    },
+    {
+      "slug": "banca-10",
+      "codigo": "B10",
+      "nome": "Banca 10",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Bife na chapa.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-11",
+      "codigo": "B11",
+      "nome": "Banca 11",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Produtos locais",
+      "descricao": "Queijo fresco, doces, crochês e artesanatos.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-12",
+      "codigo": "B12",
+      "nome": "Banca 12",
+      "nome_e_generico": true,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Produtos a definir.",
+      "telefones": [],
+      "foto_capa_no_site": false,
+      "cardapio": [],
+      "completo": false
+    },
+    {
+      "slug": "banca-13",
+      "codigo": "B13",
+      "nome": "Delícias da Nilza",
+      "nome_e_generico": false,
+      "responsavel": "Nilza",
+      "categoria": "Alimentação",
+      "descricao": "Sabor caseiro em cada detalhe! Panquecas e lasanhas.",
+      "telefones": [
+        "(65) 8147-8081"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Lasanha",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Panqueca",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-14",
+      "codigo": "B14",
+      "nome": "MK Massas",
+      "nome_e_generico": false,
+      "responsavel": null,
+      "categoria": "Alimentação",
+      "descricao": "Macarrão gourmet e minipizzas artesanais. Massa a R$ 30,00 por pessoa, com adicionais grátis. Aceita dinheiro, Pix e cartão de débito e crédito.",
+      "telefones": [
+        "(65) 99813-3653"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Massa à bolonhesa",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Massa ao molho bechamel",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Massa alho e óleo",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Água",
+          "preco": "R$ 5,00"
+        },
+        {
+          "item": "Refrigerante",
+          "preco": "R$ 6,00"
+        },
+        {
+          "item": "Suco de polpa",
+          "preco": "R$ 7,00"
+        }
+      ],
+      "completo": false
+    },
+    {
+      "slug": "banca-15",
+      "codigo": "B15",
+      "nome": "Barraca da Nádia",
+      "nome_e_generico": false,
+      "responsavel": "Nádia",
+      "categoria": "Bebidas",
+      "descricao": "Sucos naturais feitos na hora: laranja, abacaxi, abacaxi com hortelã, acerola, caju, goiaba, cupuaçu, uva e maracujá. Também tem açaí, água e refrigerante.",
+      "telefones": [
+        "(65) 9281-1693"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Suco tradicional (copo 400 ml)",
+          "preco": "R$ 10,00"
+        },
+        {
+          "item": "Suco tradicional (copo 500 ml)",
+          "preco": "R$ 12,00"
+        },
+        {
+          "item": "Suco tradicional (jarra 1 litro)",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Suco de maracujá (copo 400 ml)",
+          "preco": "R$ 12,00"
+        },
+        {
+          "item": "Suco de maracujá (copo 500 ml)",
+          "preco": "R$ 15,00"
+        },
+        {
+          "item": "Suco de maracujá (jarra 1 litro)",
+          "preco": "R$ 27,00"
+        },
+        {
+          "item": "Açaí",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Água",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Refrigerante",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-16",
+      "codigo": "B16",
+      "nome": "Barraca da Dani Cris e Família",
+      "nome_e_generico": false,
+      "responsavel": "Dani Cris",
+      "categoria": "Alimentação",
+      "descricao": "Aqui tem comida boa, com muito sabor! Frango frito, cebola frita e nuggets com molhos à escolha, pipoca e algodão-doce.",
+      "telefones": [
+        "(65) 9238-6474"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Frango frito (M)",
+          "preco": "R$ 30,00"
+        },
+        {
+          "item": "Frango frito (G)",
+          "preco": "R$ 45,00"
+        },
+        {
+          "item": "Cebola frita (M)",
+          "preco": "R$ 27,00"
+        },
+        {
+          "item": "Cebola frita (G)",
+          "preco": "R$ 35,00"
+        },
+        {
+          "item": "Nuggets fritos (M)",
+          "preco": "R$ 27,00"
+        },
+        {
+          "item": "Nuggets fritos (G)",
+          "preco": "R$ 35,00"
+        },
+        {
+          "item": "Pipoca de sal",
+          "preco": "R$ 7,00"
+        },
+        {
+          "item": "Algodão-doce",
+          "preco": "R$ 8,00"
+        },
+        {
+          "item": "Molho adicional",
+          "preco": "R$ 3,00"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-17",
+      "codigo": "B17",
+      "nome": "Delícias 3 Marias",
+      "nome_e_generico": false,
+      "responsavel": "Dona Ruthe",
+      "categoria": "Produtos locais",
+      "descricao": "Pães caseiros, pão italiano, cucas, salgados assados, doces e sushi tradicional, tudo feito em casa.",
+      "telefones": [],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Sushi tradicional",
+          "preco": "R$ 25,00"
+        },
+        {
+          "item": "Pão caseiro",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Pão italiano",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Cuca",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Minipizza",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Salgados assados",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Doces caseiros",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-18",
+      "codigo": "B18",
+      "nome": "A Famosa Garapa do Seu Rubens",
+      "nome_e_generico": false,
+      "responsavel": "Seu Rubens",
+      "categoria": "Bebidas",
+      "descricao": "Garapa geladinha e saborosa, moída na hora! Tradição, qualidade e o verdadeiro sabor da garapa.",
+      "telefones": [],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Garapa (caldo de cana)",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    },
+    {
+      "slug": "banca-19",
+      "codigo": "B19",
+      "nome": "Brinquedos da Tia Dani",
+      "nome_e_generico": false,
+      "responsavel": "Regiane",
+      "categoria": "Brinquedos / Entretenimento",
+      "descricao": "Diversão garantida para a criançada: escorregador inflável, castelo, polvo inflável, pula-pula e piscina de bolinhas.",
+      "telefones": [
+        "(65) 9210-6375"
+      ],
+      "foto_capa_no_site": true,
+      "cardapio": [
+        {
+          "item": "Escorregador inflável",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Castelo inflável",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Polvo inflável",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Pula-pula (cama elástica)",
+          "preco": "Consultar"
+        },
+        {
+          "item": "Piscina de bolinhas",
+          "preco": "Consultar"
+        }
+      ],
+      "completo": true
+    }
+  ]
+}
