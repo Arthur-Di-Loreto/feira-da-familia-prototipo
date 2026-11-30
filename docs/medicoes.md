@@ -1,12 +1,11 @@
 # Medições — antes × depois (Protótipo V1)
 
-Preencher no dia da medição seguindo o protocolo abaixo (seção 10 do prompt da Etapa 2). **Anotar data e hora de cada medição.**
+Preencher no dia da medição seguindo o protocolo abaixo. **Anotar data e hora de cada medição.**
 
 | Versão | URL | Tag / commit |
 |---|---|---|
 | Antes (site oficial) | https://peifeirafamilia.vercel.app | — |
-| Protótipo fiel | _colar URL do preview_ | `V1-v0-fiel` |
-| Depois (melhorado) | _colar URL de produção_ | `V1-v1-melhorado` |
+| Depois (melhorado) | https://arthur-di-loreto.github.io/feira-da-familia-prototipo/ | `V1-v1-melhorado` |
 
 ## Protocolo
 
@@ -47,7 +46,7 @@ Para **site oficial**, **protótipo fiel** e **protótipo melhorado**:
 | Acessibilidade Início (celular) | M6.1 | 96 | | 97 | não piorar | sim |
 | Acessos de teste com `?origem=qr` | M7.1 | 0 | | | 1 registrado | |
 
-Data/hora das medições: 30/11/2026 (M1.1, M1.2, M1.4, M3.4, M6.1) · Responsável: ______________________
+Data/hora das medições: 30/11/2026 (M1.1, M1.2, M1.4, M3.4, M6.1) · Responsável: Arthur Di Loreto
 
 ## Medição de 30/11/2026 (usada na página `/melhorias`)
 
