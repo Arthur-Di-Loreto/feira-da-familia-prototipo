@@ -79,7 +79,7 @@ $env:GITHUB_PAGES='true'; $env:NEXT_PUBLIC_BASE_PATH='/feira-da-familia-prototip
 | 7 | B14 | Analytics + QR Codes por barraca | Vercel Web Analytics, eventos e `?origem=`; 20 QR Codes em `qr/` | `/?origem=qr` no painel | ✅ |
 | 8 | — | Scripts de verificação | `perfis` e `verificar` | `npm run perfis` | ✅ |
 | 9 | B01 | Kit de coleta (documento) | Fichas e roteiro para o mutirão | [`docs/`](docs/) | ✅ |
-| — | B03 | Endereço, horário e telefone | Um único arquivo (`data/feira.ts`) alimenta rodapé, Início, “Traçar rota” e JSON-LD. Os valores continuam os do oficial (só o bairro) até a coordenação confirmar rua e número | `data/feira.ts` | ⏳ condicional |
+| — | B03 | Endereço, horário e telefone | Um único arquivo (`data/feira.ts`) alimenta rodapé, Início, “Como chegar”, “Traçar rota”, “Abrir no Google Maps”, WhatsApp, selo do banner, manifesto e JSON-LD. Rua e número entram no mesmo arquivo quando a coordenação confirmar | `data/feira.ts` | ✅ |
 
 ## Metas e medições
 

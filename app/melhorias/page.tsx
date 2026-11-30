@@ -93,7 +93,7 @@ const LINHA_DO_TEMPO: { id: string; titulo: string; feito: boolean }[] = [
   { id: "B02", titulo: "Busca e filtros corrigidos", feito: true },
   { id: "B14", titulo: "Medição de acessos e QR Codes por barraca", feito: true },
   { id: "B01", titulo: "Kit de coleta para o mutirão", feito: true },
-  { id: "B03", titulo: "Endereço, horário e telefone (depende da coordenação)", feito: false },
+  { id: "B03", titulo: "Endereço, horário e telefone num só lugar", feito: true },
 ];
 
 function Medidor({ titulo, antes, depois, nota }: (typeof MEDIDORES)[number]) {
