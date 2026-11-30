@@ -2,14 +2,19 @@ import Link from "next/link";
 import { categoriasComContagem, corCategoria, feirantes, slugCategoria } from "@/lib/feirantes";
 import { Icone } from "./Icone";
 
-// Posições das barracas copiadas do mapa do site oficial (left/top em %).
+// Posições das barracas copiadas do mapa do site oficial, como [coluna, fileira]
+// numa grade de 4 colunas. As fileiras 1–3 ficam antes do corredor da
+// entrada e as fileiras 4–5 depois dele. A grade (em vez de left/top em %)
+// se ajusta à largura da tela: no celular cabe inteira, sem rolar para o lado.
 const POSICOES: Record<string, [number, number]> = {
-  B03: [10, 20], B06: [32.5, 20], B08: [60, 20], B14: [85, 20],
-  B07: [10, 37.5], B02: [32.5, 37.5], B01: [60, 37.5], B17: [85, 37.5],
-  B11: [10, 55], B12: [32.5, 55], B09: [60, 55], B18: [85, 55],
-  B13: [10, 72.5], B10: [32.5, 72.5], B04: [60, 72.5], B19: [85, 72.5],
-  B16: [10, 90], B05: [32.5, 90], B15: [60, 90],
+  B03: [1, 1], B06: [2, 1], B08: [3, 1], B14: [4, 1],
+  B07: [1, 2], B02: [2, 2], B01: [3, 2], B17: [4, 2],
+  B11: [1, 3], B12: [2, 3], B09: [3, 3], B18: [4, 3],
+  B13: [1, 4], B10: [2, 4], B04: [3, 4], B19: [4, 4],
+  B16: [1, 5], B05: [2, 5], B15: [3, 5],
 };
+/** Linha da grade de cada fileira: a linha 4 é o corredor da entrada. */
+const LINHA_DA_FILEIRA = [0, 1, 2, 3, 5, 6];
 
 // B04: componente de servidor. O filtro usa botões de rádio + CSS (:has),
 // então não precisa de JavaScript no navegador.
@@ -46,14 +51,18 @@ export function MapaFeira() {
         <div className="mapa-area">
           <div className="mapa-corredor" aria-hidden="true" />
           {feirantes.map((f) => {
-            const [left, top] = POSICOES[f.codigo] ?? [50, 50];
+            const [coluna, fileira] = POSICOES[f.codigo] ?? [4, 5];
             return (
               <Link
                 key={f.slug}
                 href={`/feirantes?perfil=${f.slug}`}
                 prefetch={false}
                 className="mapa-banca"
-                style={{ left: `${left}%`, top: `${top}%`, ["--cor-banca" as string]: corCategoria(f.categoria) }}
+                style={{
+                  gridColumn: coluna,
+                  gridRow: LINHA_DA_FILEIRA[fileira],
+                  ["--cor-banca" as string]: corCategoria(f.categoria),
+                }}
                 data-categoria={slugCategoria(f.categoria)}
               >
                 <span className="banca-3d" aria-hidden="true">

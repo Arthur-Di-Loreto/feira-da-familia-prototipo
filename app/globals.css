@@ -102,6 +102,14 @@ input:focus-visible + .mapa-filtro {
 .mapa-filtro {
   user-select: none;
 }
+/* Os rádios invisíveis do filtro do mapa ficam presos no meio da tela. Sem
+   isso, clicar num chip logo abaixo do cabeçalho fixo foca o rádio e o
+   navegador rola a página ~400 px (por causa do scroll-padding-top). */
+.mapa-filtros input.sr-only {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+}
 
 :focus-visible {
   outline: 3px solid var(--terracota-escura);
@@ -774,34 +782,41 @@ input:checked + .mapa-filtro,
   border-radius: 50%;
 }
 .mapa-rolagem {
-  overflow-x: auto;
   border-radius: var(--raio-grande);
   background: var(--papel);
   border: 8px solid var(--papel);
   box-shadow: var(--sombra-suave);
+  overflow: hidden;
 }
+/* Grade de 4 colunas: 3 fileiras, o corredor da entrada, mais 2 fileiras e
+   o "Você está aqui" numa linha própria (nada fica por cima das barracas). */
 .mapa-area {
-  position: relative;
-  min-width: 720px;
-  height: 760px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto) 56px repeat(2, auto) auto;
+  gap: 20px 8px;
+  padding: 24px 8px 16px;
   background-image: radial-gradient(var(--borda) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+@media (min-width: 700px) {
+  .mapa-area {
+    gap: 32px 24px;
+    padding: 40px 32px 24px;
+  }
+}
 .mapa-corredor {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 62%;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: center;
   border-top: 2px dashed var(--areia-escura);
 }
 .mapa-banca {
-  position: absolute;
-  transform: translate(-50%, -50%);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  width: 150px;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -839,6 +854,9 @@ input:checked + .mapa-filtro,
   padding: 1px 8px;
 }
 .banca-nome {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-size: 0.75rem;
   color: var(--cacau);
   background: var(--papel);
@@ -846,25 +864,33 @@ input:checked + .mapa-filtro,
   padding: 1px 6px;
   line-height: 1.3;
 }
+@media (max-width: 699px) {
+  .banca-nome {
+    font-size: 0.7rem;
+    padding: 1px 3px;
+  }
+}
 .mapa-entrada,
 .voce-esta-aqui {
-  position: absolute;
-  bottom: 12px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.8rem;
   font-weight: 700;
+  /* Fundo do papel: o tracejado do corredor não passa por cima do texto. */
+  background: var(--papel);
+  border-radius: 999px;
+  padding: 4px 8px 4px 4px;
 }
 .mapa-entrada {
-  left: 44%;
-  top: 62%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  grid-row: 4;
 }
 .voce-esta-aqui {
-  left: 50%;
-  transform: translateX(-50%);
+  grid-row: 7;
+  margin-top: 4px;
 }
 .mapa-entrada-marca,
 .voce-esta-aqui-marca {
@@ -1730,7 +1756,7 @@ body:has(.carrinho) .whatsapp-flutuante {
       transform var(--dur-rapida) var(--ease);
   }
   .mapa-banca:hover {
-    transform: translate(-50%, -54%);
+    transform: translateY(-4px);
   }
 
   /* Entrada da página (acima da dobra) */
@@ -1891,6 +1917,8 @@ body:has(.carrinho) .whatsapp-flutuante {
   right: 0;
   height: 44px;
   pointer-events: none;
+  /* A última bandeirinha balança para fora da tela: corta só na horizontal. */
+  overflow-x: clip;
 }
 .bandeirinhas-fio {
   position: absolute;
@@ -2324,6 +2352,16 @@ body:has(.carrinho) .balao-whatsapp {
     opacity: 0;
   }
 }
+@keyframes anel {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
 @keyframes desenhar {
   from {
     stroke-dashoffset: 1;
@@ -2439,15 +2477,20 @@ body:has(.carrinho) .balao-whatsapp {
     position: relative;
     isolation: isolate;
   }
+  /* Anel fino que se expande (não um bloco cheio), pequeno o bastante para
+     não sair da área do mapa. */
   .mapa-entrada-marca::after,
   .voce-esta-aqui-marca::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -2px;
     border-radius: inherit;
-    background: inherit;
+    border: 2px solid var(--musgo);
     z-index: -1;
-    animation: pulso 2s ease-out infinite;
+    animation: anel 2.2s ease-out infinite;
+  }
+  .mapa-entrada-marca::after {
+    border-color: var(--terracota-escura);
   }
   .banca-3d {
     transition: transform var(--dur-rapida) var(--ease);
